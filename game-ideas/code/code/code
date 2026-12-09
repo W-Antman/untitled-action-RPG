@@ -1,0 +1,3 @@
+while (oPlayer == alive){
+  instance_destroy(oPlayer)
+}
