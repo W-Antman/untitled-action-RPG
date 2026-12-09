@@ -1,0 +1,27 @@
+//move_x is 1 if D is pressed and -1 if A is pressed and 0 if both are pressed.
+move_x = keyboard_check(ord("D")) - keyboard_check(ord("A"));
+move_y = keyboard_check(ord("S")) - keyboard_check(ord("W"));	
+move_x = move_x * movespeed_x;
+move_y = move_y * movespeed_y;
+//because it can only be 1, 0 or -1 it is multiplied by move_speed so 4, 0 or -4 so you can move faster.
+
+if place_meeting(x, y, oBlock)
+{
+
+}
+
+//now oPlayer moves and collides with oGround on touch (move_x, move_y) DuH.
+move_and_collide(move_x, move_y, oBlock);
+
+//if you move left or right your image_xscale becomes sign 4 or -4 = 1 or -1.
+//sign makes everything positive 1; everything negative -1; and 0 stays 0.
+//image_xscale makes the sprite horizontally flip if it is -1; normal is 1.
+if move_x != 0
+{
+	image_xscale = sign(move_x);
+}
+
+if (y >= 1540) || keyboard_check(ord("R"))
+{
+	room_restart()
+}
